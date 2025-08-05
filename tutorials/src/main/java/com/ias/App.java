@@ -28,6 +28,9 @@ import com.ias.statepattern.remotecontrol.RemoteController;
 import com.ias.statepattern.remotecontrol.RemoteMode;
 import com.ias.statepattern.strategy.SortHandler;
 import com.ias.statepattern.strategy.algorithms.BinomialSort;
+import com.ias.templatepattern.CaffeineBeverage;
+import com.ias.templatepattern.NewCoffee;
+import com.ias.templatepattern.NewTea;
 import com.ias.lsp.models.LSPShape;
 import com.ias.decorator.models.Beverage;
 import com.ias.decorator.models.DrinkSize;
@@ -43,7 +46,8 @@ public class App
         // decoratorSample();
         // ispSample();
         // statePatternSample();
-        remoteControllerSample();    
+        // remoteControllerSample();    
+        templatePatternSample();    
     }
 
     public static void tutorialOne() {
@@ -141,6 +145,16 @@ public class App
     public static void strategySample() {
         SortHandler<Integer> sh = new SortHandler<Integer>();
         sh.setStrategy(new BinomialSort<Integer>());
+    }
 
+    public static void templatePatternSample() {
+        CaffeineBeverage tea = new NewTea();
+        CaffeineBeverage coffee = new NewCoffee();
+        
+        tea.setWantsCondiments(false);
+        tea.prepareRecipe();
+
+        coffee.prepareRecipe();
+        
     }
 }

@@ -13,6 +13,10 @@ import com.ias.decorator.models.coffee.Decaf;
 import com.ias.decorator.models.coffee.Espresso;
 import com.ias.decorator.models.condiments.Milk;
 import com.ias.decorator.models.condiments.Mocha;
+import com.ias.di.models.DIExternalAPISaver;
+import com.ias.di.models.DIFileSaver;
+import com.ias.di.models.ReportGenerator;
+import com.ias.di.models.DISaver;
 import com.ias.abstractfactory.models.Color;
 import com.ias.abstractfactory.models.Shape;
 import com.ias.abstractfactory.models.factories.AbstractFactory;
@@ -28,6 +32,7 @@ import com.ias.statepattern.remotecontrol.RemoteController;
 import com.ias.statepattern.remotecontrol.RemoteMode;
 import com.ias.statepattern.strategy.SortHandler;
 import com.ias.statepattern.strategy.algorithms.BinomialSort;
+import com.ias.statepattern.strategy.tutorial.PaymentHandler;
 import com.ias.templatepattern.CaffeineBeverage;
 import com.ias.templatepattern.NewCoffee;
 import com.ias.templatepattern.NewTea;
@@ -47,7 +52,8 @@ public class App
         // ispSample();
         // statePatternSample();
         // remoteControllerSample();    
-        templatePatternSample();    
+        // templatePatternSample();    
+        diSample();    
     }
 
     public static void tutorialOne() {
@@ -155,6 +161,15 @@ public class App
         tea.prepareRecipe();
 
         coffee.prepareRecipe();
-        
+    }
+
+    public static void paymentProcessing() {
+        // PaymentHandler handler = new PaymentHandler();
+    }
+
+    public static void diSample() {
+        DISaver apiSaver = new DIExternalAPISaver();
+        ReportGenerator reportGenerator = new ReportGenerator(apiSaver);
+        reportGenerator.generateAndSave("CONTENT");
     }
 }
